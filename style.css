@@ -95,7 +95,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 footer .sign{color:var(--rose);margin:22px 20px 0;padding:20px 0 0;border-top:1px solid #ffffff1f}
 
 /* home */
-.hero{background:var(--anar);color:#FFF6EE;overflow:hidden;border-radius:0 0 50% 50%/0 0 46px 46px;padding-bottom:64px}
+.hero{margin-top:-1px;background:var(--anar);color:#FFF6EE;overflow:hidden;border-radius:0 0 50% 50%/0 0 46px 46px;padding-bottom:64px}
 .hero .in{display:grid;gap:34px}
 .hero h1{font-size:clamp(54px,15.4cqi,76px);line-height:1.12}
 .hero h1 span{display:block}
