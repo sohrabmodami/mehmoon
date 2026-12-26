@@ -1,20 +1,21 @@
 // Sample content. Business names, prices, addresses and reviews are all made up for the demo.
 const fa = v => String(v).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 // Shown at the end of every page. Raise both on each update of the site.
-const VERSION = { name: '0.1.3', build: 4 };
-const PAL = { // main, tint, deep
-  anar: ['#7B1432', '#FBE4E2', '#3A0918', 'اناری'], gol: ['#C2264E', '#FDE4E9', '#570E24', 'گلی'], sarv: ['#2B6049', '#E3EDDA', '#143226', 'سروی'],
-  darya: ['#14687F', '#DAF0F1', '#07323F', 'دریایی'], zafaran: ['#A9570A', '#FDEFD2', '#4A2606', 'زعفرانی']
+const VERSION = { name: '0.2.0', build: 7 };
+const PAL = { // main, tint, dark text, accent, name
+  anar: ['#B4274B', '#FBE3E6', '#5E1229', '#F0A3A0', 'انار'], narenj: ['#A9461B', '#FDE9DD', '#5C2610', '#F4B184', 'نارنج'], zafaran: ['#8F6000', '#FDF1CF', '#4A3100', '#F3CB5C', 'زعفران'],
+  sarv: ['#286F4D', '#E2F1E6', '#16402C', '#9BCBA6', 'سرو'], darya: ['#1B7391', '#DFF1F6', '#0C3B4C', '#8CCADB', 'دریا'], shab: ['#3D5A9E', '#E5EBF8', '#1C2C54', '#A3B8E8', 'آسمون'],
+  yas: ['#6B55AE', '#ECE8F8', '#332560', '#BCB0E6', 'یاس'], gol: ['#B4306A', '#FDE6F0', '#5F1838', '#F5B3CE', 'گل'], kavir: ['#8A5A3C', '#F5EADF', '#432A1B', '#DCB894', 'کویر']
 };
 const CAT = {
-  restaurant: { t: 'رستوران', bg: '#F5C3BF', pal: 'anar', tpl: 'A', rows: 'منو', cancel: '۲۴ ساعت قبل' },
-  hotel: { t: 'هتل', bg: '#F2A48F', pal: 'darya', tpl: 'C', rows: 'این سفر چی داره', cancel: '۴۸ ساعت قبل' },
-  tour: { t: 'تور مسافرتی', bg: '#A9BCE0', pal: 'sarv', tpl: 'C', rows: 'برنامه‌ی سفر', cancel: '۱ هفته قبل' },
-  beauty: { t: 'آرایش و زیبایی', bg: '#F9D3D8', pal: 'gol', tpl: 'B', rows: 'شامل چیه', cancel: '۲۴ ساعت قبل' },
-  workshop: { t: 'ورکشاپ هنری', bg: '#A8D6CF', pal: 'zafaran', tpl: 'B', rows: 'توی کارگاه چی می‌گذره', cancel: '۱ هفته قبل' },
-  photo: { t: 'عکاسی', bg: '#D3DDA3', pal: 'sarv', tpl: 'B', rows: 'شامل چیه', cancel: '۴۸ ساعت قبل' },
-  car: { t: 'کارواش و دیتیلینگ', bg: '#A9DBEA', pal: 'darya', tpl: 'A', rows: 'چی کار می‌کنن', cancel: '۱۲ ساعت قبل' },
-  thrill: { t: 'تجربه هیجان‌انگیز', bg: '#FAD283', pal: 'zafaran', tpl: 'C', rows: 'اون روز چی می‌شه', cancel: '۷۲ ساعت قبل' }
+  restaurant: { t: 'رستوران', bg: '#F2C5A5', pal: 'anar', rows: 'منو', cancel: '۲۴ ساعت قبل' },
+  hotel: { t: 'هتل', bg: '#E8A17D', pal: 'darya', rows: 'این سفر چی داره', cancel: '۴۸ ساعت قبل' },
+  tour: { t: 'تور مسافرتی', bg: '#E8D9B9', pal: 'sarv', rows: 'برنامه‌ی سفر', cancel: '۱ هفته قبل' },
+  beauty: { t: 'آرایش و زیبایی', bg: '#A9BBA4', pal: 'gol', rows: 'شامل چیه', cancel: '۲۴ ساعت قبل' },
+  workshop: { t: 'ورکشاپ هنری', bg: '#E8D9B9', pal: 'narenj', rows: 'توی کارگاه چی می‌گذره', cancel: '۱ هفته قبل' },
+  photo: { t: 'عکاسی', bg: '#F2C5A5', pal: 'yas', rows: 'شامل چیه', cancel: '۴۸ ساعت قبل' },
+  car: { t: 'کارواش و دیتیلینگ', bg: '#A9BBA4', pal: 'shab', rows: 'چی کار می‌کنن', cancel: '۱۲ ساعت قبل' },
+  thrill: { t: 'تجربه هیجان‌انگیز', bg: '#779C9B', pal: 'zafaran', rows: 'اون روز چی می‌شه', cancel: '۷۲ ساعت قبل' }
 };
 const M = 1e6;
 // id, category, name, business, price, date, length, city, description, rows
@@ -55,5 +56,4 @@ const MSG = {
   car: ['{} جان، این بار ماشینت رو تو نشور. مهمون منی.', '{} جان، ماشینت هم یه روز اسپا لازم داره. مهمون من.'],
   thrill: ['{} جان، می‌خوام این هیجان رو مهمون من باشی. فقط فیلمش رو برام بفرست!', '{} جان، همیشه می‌گفتی یه روز می‌پرم. اون روز رسید، مهمون منی.']
 };
-const SLOGANS = [['کادو نخر،', 'مهمونش کن'], ['یه تجربه', 'مهمون من باش'], ['یه روز خوب', 'هدیه بده'], ['هدیه‌ای که', 'کادوپیچ نمی‌شه'], ['این بار،', 'خاطره هدیه بده']];
 const REVIEWS = [['نگار', 5, 'خواهرم برام گرفته بود. همه‌چیز همون بود که تو صفحه نوشته بودن.'], ['پویا', 5, 'هماهنگی روزش دو دقیقه طول کشید. برخوردشون هم عالی بود.'], ['مریم', 4, 'خیلی خوش گذشت. فقط کاش زودتر رزرو می‌کردم، روزهای خوبش پر بود.'], ['سامان', 5, 'برای مامانم گرفتم، هنوز داره تعریفش رو می‌کنه.'], ['الهه', 4, 'کیفیت خوب، آدم‌های خوش‌اخلاق. دوباره می‌رم.']];
