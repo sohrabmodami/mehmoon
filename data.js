@@ -1,7 +1,7 @@
 // Sample content. Business names, prices, addresses and reviews are all made up for the demo.
 const fa = v => String(v).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 // Shown at the end of every page. Raise both on each update of the site.
-const VERSION = { name: '0.2.0', build: 9 };
+const VERSION = { name: '0.2.0', build: 11 };
 // Palettes for partner pages, from the pictures Mahi and the user chose. s = the colours exactly as given.
 // c button, o text on it, k small coloured text, t panel, b soft panel, e near wave, f far wave, d dark text (text colours are darkened to stay readable).
 const PAL = {

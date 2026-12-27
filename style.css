@@ -147,8 +147,12 @@ footer .sign{margin:var(--s3) var(--s4) 0;padding:var(--s3) 0 0;border-top:1px s
 .rev b{display:flex;justify-content:space-between;gap:var(--s2);font-weight:var(--strong)}
 .st{display:inline-flex;gap:1px;color:var(--k)}.st .i{width:15px;height:15px;fill:currentColor;stroke:none}.st .o{opacity:.25}
 .addr{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s2)}.addr .i{color:var(--k)}
-.map{height:170px;border-radius:var(--r3);margin-top:var(--s3);background:var(--b);display:grid;place-items:center;text-align:center;color:var(--k)}
-.map .i{width:38px;height:38px;margin:0 auto 2px}
+.map{height:210px;border-radius:var(--r3);margin-top:var(--s3);background:var(--b);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.map>svg:first-child{position:absolute;inset:50% auto auto 50%;width:900px;height:320px;transform:translate(-50%,-50%);max-width:none}
+.map text{font-size:13px;font-weight:var(--strong);fill:#5F5433}
+.map .pin{position:absolute;left:50%;top:50%;width:36px;height:46px;transform:translate(-50%,-100%);fill:var(--c);stroke:#fff;stroke-width:2;filter:drop-shadow(0 3px 4px #0003)}.map .pin circle{fill:#fff;stroke:none}
+.map b{position:absolute;left:50%;top:calc(50% - 88px);transform:translateX(-50%);max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;color:var(--d);border-radius:var(--pill);padding:3px var(--s4);font-size:var(--t2);font-weight:var(--strong);box-shadow:var(--h1)}
+.map small{position:absolute;bottom:var(--s2);inset-inline-start:var(--s2);background:#fffffff0;color:var(--ink);border-radius:var(--pill);padding:1px var(--s3);font-size:var(--t1)}
 @container site (min-width:820px){.x .tt{padding-bottom:var(--s16)}.facts{grid-template-columns:repeat(4,1fr);padding:var(--s5) var(--s6);margin-top:calc(-1*var(--s10))}.cols{grid-template-columns:1fr 300px;gap:var(--s12)}.cols>div{gap:var(--s12)}.side{display:block}.side>div{position:sticky;top:88px;background:var(--t);border-radius:var(--r4);padding:var(--s6);display:grid;gap:var(--s3)}.side .price{font-size:var(--t5);line-height:1.3}.x .stick{display:none}.gal{grid-template-rows:150px 150px;gap:var(--s3)}.rev{grid-template-columns:1fr 1fr}}
 
 /* forms */

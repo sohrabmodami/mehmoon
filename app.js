@@ -78,7 +78,7 @@ function experience(it, o = {}) {
   <div class="w sec cols"><div><section><h2>عکس و ویدئو</h2><div class="gal"><div>${scene(it.c, 1)}<button class="play" type="button" data-a="play" aria-label="پخش ویدئو">${i('play')}</button><span>ویدئوی کوتاه</span></div><div>${scene(it.c, 2)}</div><div>${scene(it.c, 3)}</div></div><p class="note" id="playnote" role="status"></p></section>
   <section><h2>${k.rows}</h2><ul class="rows">${menu(it)}</ul>${it.open ? '<p class="note">قیمت‌ها به تومانه.</p>' : ''}</section>
   <section><h2>نظر مهمون‌ها</h2><ul class="rev">${R.map(([n, s, t]) => `<li><b>${n}${stars(s)}</b><p>${t}</p></li>`).join('')}</ul>${st.more ? '' : `<button class="btn line" type="button" data-a="more" style="margin-top:14px">بیشتر</button>`}</section>
-  <section><h2>کجاست؟</h2><p class="addr">${i('pin')}${it.ad}</p><div class="map"><div>${i('pin')}<p>نقشه‌ی واقعی اینجا میاد</p></div></div></section></div>
+  <section><h2>کجاست؟</h2><p class="addr">${i('pin')}${it.ad}</p><div class="map" role="img" aria-label="نقشه‌ی نمونه، ${it.ad}">${STREETS}<b class="own">${own}</b><svg class="pin" viewBox="0 0 36 46" aria-hidden="true"><path d="M18 45C18 45 34 30 34 17.500a16 16 0 0 0-32 0C2 30 18 45 18 45z"/><circle cx="18" cy="17.500" r="6"/></svg><small>نقشه‌ی نمونه</small></div></section></div>
   <aside class="side"><div><p class="price">${price(it)}</p><p>${it.open ? 'منو رو ببین و بگو چقدر مهمونش می‌کنی.' : 'همه‌چیز توی همین قیمته.'}</p><a class="btn wide" href="${go}">هدیه بده</a><p class="note">تا ۶ ماه فرصت استفاده داره. اگه نخواست، می‌تونه عوضش کنه.</p></div></aside></div>
   <div class="stick"><span class="price">${price(it)}<small class="own">${own}</small></span><a class="btn" href="${go}">هدیه بده</a></div></article>${foot}`;
 }

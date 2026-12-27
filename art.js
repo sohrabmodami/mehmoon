@@ -57,4 +57,14 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 const CROP = ['0 0 800 600', '240 130 320 300', '40 60 300 225', '480 60 300 225', '215 110 370 360'];
 const CROPS = { tour: { 1: '250 340 240 180', 2: '30 330 240 180', 3: '430 370 240 180' }, beauty: { 3: '520 280 240 180' }, workshop: { 3: '540 410 220 165' } };
 const scene = (k, crop = 0) => `<svg class="sc" viewBox="${CROPS[k]?.[crop] || CROP[crop]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[k]}</svg>`;
+// Sample street map in the page's own palette. Drawn at 1:1 and centred, so streets and names keep their size on every screen.
+const STREETS = (() => {
+  const X = [[-60, 40], [52, 150], [162, 250], [262, 352], [378, 470], [482, 580], [592, 700], [712, 810], [822, 960]], Y = [[-70, 10], [22, 84], [96, 170], [196, 262], [274, 340], [352, 420]];
+  const blocks = X.flatMap(([a, b], c) => Y.map(([t, u], r) => {
+    if (c === 3 && r === 3) return `<rect x="${a}" y="${t}" width="${b - a}" height="${u - t}" rx="8" fill="#CFE0C0"/>` + [[16, 18], [38, 13], [66, 20], [24, 46], [74, 48]].map(([x, y]) => `<circle cx="${a + x}" cy="${t + y}" r="7" fill="#A9BBA4"/>`).join('');
+    const n = 2 + (c * 3 + r) % 2, w = (b - a - 8) / n, h = (u - t - 8) / 2;
+    return `<rect x="${a}" y="${t}" width="${b - a}" height="${u - t}" rx="6" style="fill:var(--b)"/>` + [...Array(n * 2)].map((_, k) => (k * 5 + c + r * 2) % 6 ? `<rect x="${a + 6 + (k % n) * w}" y="${t + 6 + (k < n ? 0 : h)}" width="${w - 4}" height="${h - 4 - (k + c) % 3 * 4}" rx="3" style="fill:var(--e)" opacity=".34"/>` : '').join('');
+  })).join('');
+  return `<svg viewBox="0 0 900 320" aria-hidden="true"><rect width="900" height="320" fill="#fff"/><g transform="rotate(-9 450 160)">${blocks}<path d="M612-80C560 40 640 120 690 190S770 320 740 420" fill="none" stroke="#fff" stroke-width="46"/><path d="M612-80C560 40 640 120 690 190S770 320 740 420" fill="none" stroke="#B5DBE2" stroke-width="32"/><path d="M365-100V440M-80 183H980" stroke="#EFD28F" stroke-width="26"/><path d="M365-100V440M-80 183H980" stroke="#FFEDC2" stroke-width="22"/><text x="540" y="188" text-anchor="middle">خیابان نمونه</text><text x="307" y="238" text-anchor="middle">پارک</text></g></svg>`;
+})();
 const icon = k => `<svg viewBox="0 0 200 200" aria-hidden="true">${O[k]}</svg>`;
