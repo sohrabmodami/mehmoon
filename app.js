@@ -3,7 +3,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const num = n => fa(Math.round(n).toLocaleString('en-US'));
 const toman = n => num(n) + ' تومان';
 const latin = s => s.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s-]/g, '');
-// Restaurants are "open": no price, the giver says how much. Everything else has one price.
+// Restaurants and cafés are "open": no price, the giver says how much. Everything else has one price.
 const START = 2e6, LEAST = 1e5;
 const price = it => it.open ? 'مبلغش با خودت' : toman(it.p);
 const worth = g => item(g.it).open ? g.amt ?? START : item(g.it).p;
@@ -53,7 +53,7 @@ const foot = `<footer><div class="w"><a class="logo" href="#home">${logoMark}م�
 const card = it => { const n = ITEMS.filter(x => x.c === it.c).indexOf(it); return `<li><a class="it" href="#item-${it.id}"><div class="pic ${n === 2 ? 'flip' : ''}">${scene(it.c, n === 1 ? 4 : 0)}</div><div><p class="note">${it.b}، ${it.ci}</p><h3>${it.n}</h3>${it.dt ? `<p class="d">${i('cal')}${it.dt}</p>` : ''}<p class="${it.open ? 'note' : 'price'}">${price(it)}</p></div></a></li>`; };
 
 function home() {
-  const soon = ['w1', 'e1', 'h1', 't1', 'w3', 't3'].map(item);
+  const soon = ['w1', 'e1', 'h1', 's1', 't1', 'w3', 't3'].map(item);
   const steps = [['تجربه رو انتخاب کن', 'از یه رستوران خوب تا پرواز با پاراگلایدر.'], ['لینک هدیه‌شو شخصی‌سازی کن', 'اسمش رو بنویس و یه پیام براش بذار.'], ['هدیه‌ت می‌رسه دستش', 'پیامت رو با لینک هدیه براش می‌فرستیم. با پیامک، واتساپ یا تلگرام.'], ['دوست داشت، عوضش می‌کنه', 'با هر تجربه‌ی دیگه‌ای. اگه هم نخواد، پولش تو حسابش می‌مونه و تاریخ انقضا نداره.']];
   return `${top_()}<div class="hero w"><h1>این هدیه خاطره می‌شه!</h1><ul><li>یه تجربه انتخاب کن</li><li>مهمونش کن</li><li>لینک هدیه‌شو براش شخصی‌سازی کن</li></ul></div>
   <nav class="w cats" id="cats" aria-label="انتخاب تجربه">${Object.entries(CAT).map(([k, c]) => `<a href="#list-${k}"><span style="background:${c.bg}">${icon(k)}</span>${c.t}</a>`).join('')}</nav>
@@ -85,7 +85,7 @@ function experience(it, o = {}) {
 
 const what = g => { const it = item(g.it); return it.open ? `${short(worth(g))} مهمون ${it.n}` : `${it.n}، ${it.b}`; };
 const invCard = g => `<div class="card"><div class="pic">${scene(item(g.it).c)}</div>${bow}<div><q id="pv">${esc(msg(g))}</q><p id="pg">${what(g)}</p><p id="pf">از طرف ${esc(g.from || '…')}</p></div></div>`;
-// Only for restaurants: how much, with the priced menu right there.
+// Only for restaurants and cafés: how much, with the priced menu right there.
 const AMTS = [1e6, 2e6, 3e6, 5e6];
 const amount = (it, g) => `<fieldset id="af"><legend>چقدر مهمونش می‌کنی؟</legend><div class="sort">${AMTS.map(n => `<button type="button" data-a="amt" data-v="${n}" aria-pressed="${worth(g) === n}">${fa(n / 1e6)} میلیون</button>`).join('')}</div><label for="am">یا خودت بنویس (تومان)<input id="am" type="text" inputmode="numeric" autocomplete="off" value="${num(worth(g))}" dir="ltr" style="text-align:right"></label><p class="note">هر چی خواست از منو سفارش می‌ده. اگه کمتر شد، بقیه‌ش تو حسابش می‌مونه.</p><details><summary>${icon(it.c)}منوی ${it.n}${i('back')}</summary><ul class="rows">${menu(it)}</ul></details></fieldset>`;
 const showAmount = () => { const n = worth(st.gift); $('#gp').textContent = 'ادامه و پرداخت' + (n ? ' ' + toman(n) : ''); $('#pg').textContent = what(st.gift); $('#af').querySelectorAll('.sort button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === n)); };
@@ -168,7 +168,7 @@ function setLook(k) {
 }
 try { setLook(localStorage[LOOK]); } catch {}
 const settings = () => `${top_({ title: 'تنظیمات', up: 'account' })}<div class="w look" style="padding-block:var(--s5) var(--s12)"><div><h1 class="big">رنگ سایت</h1><p class="lead">روی هر پالت بزن، کل سایت همون رنگی می‌شه.</p></div>
-  <div class="cats">${['restaurant', 'hotel', 'beauty', 'thrill'].map(k => `<a href="#list-${k}"><span style="background:${CAT[k].bg}">${icon(k)}</span>${CAT[k].t}</a>`).join('')}</div>
+  <div class="cats">${['restaurant', 'cafe', 'hotel', 'thrill'].map(k => `<a href="#list-${k}"><span style="background:${CAT[k].bg}">${icon(k)}</span>${CAT[k].t}</a>`).join('')}</div>
   ${pals('look', { '': OWN, ...PAL }, look)}<a class="btn wide" href="#home">دیدن صفحه‌ی اول</a><p class="note">صفحه‌ی رستوران‌ها و بقیه‌ی همکارها رنگ خودشون رو دارن.</p></div>${foot}`;
 
 // iPhone 17 Pro around the preview: buttons, status bar, Dynamic Island, home bar. The page inside scrolls.
