@@ -22,7 +22,7 @@ h2{font-size:var(--t5)}
 .lead{color:var(--soft);max-width:56ch;margin-top:var(--s1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--control);padding:var(--s1) var(--s6);border:0;border-radius:var(--pill);background:var(--c,var(--action));color:var(--on-action);font-weight:var(--strong);text-align:center}
 .btn:hover{filter:brightness(1.08)}
-.btn.line{background:transparent;color:var(--k,var(--action));box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line{background:transparent;color:var(--k,var(--slate));box-shadow:inset 0 0 0 1.5px currentColor}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.45;cursor:default;filter:none;transform:none}
 .sc{display:block;width:100%;height:100%}
@@ -98,7 +98,7 @@ footer .sign{margin:var(--s3) var(--s4) 0;padding:var(--s3) 0 0;border-top:1px s
 .lh svg{width:clamp(76px,12cqi,130px);flex:none}
 .sort{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s4)}
 .sort button{min-height:var(--tap);border-radius:var(--r3);border:1.5px solid var(--line);background:var(--card);padding:2px var(--s4);font-weight:var(--strong);font-size:var(--t2)}
-.sort [aria-pressed=true]{border-color:var(--slate);background:var(--slate);color:var(--on-action)}
+.sort [aria-pressed=true]{border-color:var(--action);background:var(--action);color:var(--on-action)}
 .list{display:grid;gap:var(--s3)}
 .it{display:grid;grid-template-columns:104px 1fr;gap:var(--s3);background:var(--card);border-radius:var(--r3);overflow:hidden;box-shadow:var(--h0);line-height:1.6}
 .it .pic{min-height:104px;overflow:hidden}.it .flip{transform:scaleX(-1)}
@@ -224,8 +224,9 @@ details[open]::details-content{height:auto}
 .wallet{background:var(--sand);border-radius:var(--r4);padding:var(--s5) var(--s6)}
 
 /* partner page */
+.look{display:grid;gap:var(--s6)}.look .cats{max-width:420px}@container site (min-width:820px){.look .cats{grid-template-columns:repeat(4,1fr)}.look .btn{width:auto;justify-self:start}}
 .pals{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s2)}
-@container site (min-width:820px){.pals{grid-template-columns:repeat(7,1fr)}}
+@container site (min-width:820px){.pals{grid-template-columns:repeat(7,1fr)}.look .pals{grid-template-columns:repeat(8,1fr)}}
 .pals button{border:1.5px solid var(--line);background:var(--card);border-radius:var(--r2);padding:var(--s2) var(--s2) var(--s1);font-size:var(--t1);font-weight:var(--strong)}
 .pals [aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);font-weight:var(--heavy)}
 .pals span,.pals i{display:block}

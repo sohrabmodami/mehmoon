@@ -57,7 +57,7 @@ function countUp(el, to) {
 // Petals when a gift is opened.
 function petals(box) {
   if (calm) return;
-  const C = ['#E8A17D', '#F2C5A5', '#E8D9B9', '#A9BBA4', '#779C9B'];
+  const C = ['coral', 'peach', 'sand', 'sage', 'teal'].map(c => `var(--${c})`);
   for (let n = 0; n < 26; n++) {
     const p = document.createElement('i'), a = n / 26 * Math.PI * 2, r = 130 + Math.random() * 130;
     p.className = 'petal'; p.style.background = C[n % 5]; box.append(p);

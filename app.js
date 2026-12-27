@@ -15,11 +15,11 @@ const I = {
   users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 14c3 1 4 4 4 7"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
   undo: '<path d="M4 9h11a5 5 0 0 1 0 10h-4M4 9l5-5M4 9l5 5"/>', swap: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>', wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',
   play: '<path d="M7 4l13 8-13 8z"/>', star: '<path d="M12 2l3 7 7 .6-5.400 4.800 1.700 7.200L12 17.700 5.700 21.600l1.700-7.200L2 9.600 9 9z"/>', home: '<path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2h-3v-6H9v6H6a2 2 0 0 1-2-2z"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>', gift: '<path d="M5 11h14v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM3 7h18v4H3zM12 7v14M12 7C9 1 4 3 7 6c1 1 3 1 5 1zM12 7c3-6 8-4 5-1-1 1-3 1-5 1z"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>', grid: '<path d="M4 4h6q1 0 1 1v6H6q-2 0-2-2zM14 4h4q2 0 2 2v5h-6zM4 14h7v6H5q-1 0-1-1zM14 14h6v4q0 2-2 2h-4z"/>',
-  fwd: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', ok: '<path d="M4 13l5 5L20 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
+  set: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>', fwd: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', ok: '<path d="M4 13l5 5L20 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
 };
 const i = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const bow = '<svg class="bow" viewBox="0 0 200 110" aria-hidden="true"><path d="M92 62L56 108l-8-18-20 2 48-46zM108 62l36 46 8-18 20 2-48-46z" style="fill:var(--b2,var(--bow))"/><path d="M100 54C74 8 30-8 14 14S40 78 100 54zM100 54c26-46 70-62 86-40s-26 64-86 40z" style="fill:var(--b,var(--coral))"/><path d="M96 52C76 26 46 14 34 24s16 34 62 28zM104 52c20-26 50-38 62-28s-16 34-62 28z" style="fill:var(--b2,var(--bow))"/><rect x="82" y="36" width="36" height="34" rx="12" style="fill:var(--b,var(--coral))"/></svg>';
-const logoMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29V14C3 7 9 3 16 3h9q4 0 4 4v8c0 8-6 14-14 14z" fill="#E8A17D"/><path d="M14 3h5v26h-5zM3 14h26v5H3z" fill="#465F66"/></svg>';
+const logoMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29V14C3 7 9 3 16 3h9q4 0 4 4v8c0 8-6 14-14 14z" fill="var(--coral)"/><path d="M14 3h5v26h-5zM3 14h26v5H3z" fill="var(--slate)"/></svg>';
 const stars = n => `<span class="st" role="img" aria-label="${fa(n)} از ۵">${[1, 2, 3, 4, 5].map(k => i('star').replace('class="i"', `class="i${k > n ? ' o' : ''}"`)).join('')}</span>`;
 const item = id => ITEMS.find(x => x.id === id) || ITEMS[0];
 const first = c => ITEMS.find(x => x.c === c);
@@ -39,13 +39,13 @@ const top_ = (o = {}) => `<header class="hd ${o.title ? 'in' : ''} ${o.late ? 'l
   ${o.focus ? '<span class="ib"></span>' : `<a class="ib" href="#explore-find" aria-label="جستجو">${i('find')}</a>`}<a class="ib dk" href="#account" aria-label="حساب من">${i('user')}</a></div></header>`;
 // Bottom menu, phones only.
 const TABS = [['home', 'home', 'خانه'], ['explore', 'grid', 'تجربه‌ها'], ['gifts', 'gift', 'هدیه‌هام'], ['account', 'user', 'حساب من']];
-const TAB_OF = { home: 'home', explore: 'explore', list: 'explore', gifts: 'gifts', account: 'account', business: '' };
+const TAB_OF = { home: 'home', explore: 'explore', list: 'explore', gifts: 'gifts', account: 'account', settings: 'account', business: '' };
 // The open tab's icon, drawn in the same colours as the pictures.
 const COL = {
-  home: '<path d="M4.500 11h15v8a2.500 2.500 0 0 1-2.500 2.500H7A2.500 2.500 0 0 1 4.500 19z" fill="#E8A17D"/><path d="M9.700 21.500V16a2.300 2.300 0 0 1 4.600 0v5.500z" fill="#465F66"/><path d="M3 11.800L12 4l9 7.800" fill="none" stroke="#465F66" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>',
-  grid: '<rect x="3" y="3" width="8.300" height="8.300" rx="2.600" fill="#E8A17D"/><rect x="12.700" y="3" width="8.300" height="8.300" rx="2.600" fill="#465F66"/><rect x="3" y="12.700" width="8.300" height="8.300" rx="2.600" fill="#779C9B"/><rect x="12.700" y="12.700" width="8.300" height="8.300" rx="2.600" fill="#A9BBA4"/>',
-  gift: '<path d="M4.500 11h15v8a2.500 2.500 0 0 1-2.500 2.500H7A2.500 2.500 0 0 1 4.500 19z" fill="#E8A17D"/><rect x="2.800" y="7.500" width="18.400" height="5" rx="1.600" fill="#D98A64"/><path d="M10.500 7.500h3v14h-3z" fill="#465F66"/><path d="M12 7.300C10.800 3 5.600 1.700 6 5c.2 2 3.200 2.300 6 2.300zm0 0C13.200 3 18.400 1.700 18 5c-.2 2-3.200 2.300-6 2.300z" fill="none" stroke="#465F66" stroke-width="2" stroke-linejoin="round"/>',
-  user: '<path d="M3.500 21.500c0-5 3.800-8 8.500-8s8.500 3 8.500 8z" fill="#465F66"/><circle cx="12" cy="7.500" r="4.700" fill="#E8A17D"/>'
+  home: '<path d="M4.500 11h15v8a2.500 2.500 0 0 1-2.500 2.500H7A2.500 2.500 0 0 1 4.500 19z" fill="var(--coral)"/><path d="M9.700 21.500V16a2.300 2.300 0 0 1 4.600 0v5.500z" fill="var(--slate)"/><path d="M3 11.800L12 4l9 7.800" fill="none" stroke="var(--slate)" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>',
+  grid: '<rect x="3" y="3" width="8.300" height="8.300" rx="2.600" fill="var(--coral)"/><rect x="12.700" y="3" width="8.300" height="8.300" rx="2.600" fill="var(--slate)"/><rect x="3" y="12.700" width="8.300" height="8.300" rx="2.600" fill="var(--teal)"/><rect x="12.700" y="12.700" width="8.300" height="8.300" rx="2.600" fill="var(--sage)"/>',
+  gift: '<path d="M4.500 11h15v8a2.500 2.500 0 0 1-2.500 2.500H7A2.500 2.500 0 0 1 4.500 19z" fill="var(--coral)"/><rect x="2.800" y="7.500" width="18.400" height="5" rx="1.600" fill="var(--bow)"/><path d="M10.500 7.500h3v14h-3z" fill="var(--slate)"/><path d="M12 7.300C10.800 3 5.600 1.700 6 5c.2 2 3.200 2.300 6 2.300zm0 0C13.200 3 18.400 1.700 18 5c-.2 2-3.200 2.300-6 2.300z" fill="none" stroke="var(--slate)" stroke-width="2" stroke-linejoin="round"/>',
+  user: '<path d="M3.500 21.500c0-5 3.800-8 8.500-8s8.500 3 8.500 8z" fill="var(--slate)"/><circle cx="12" cy="7.500" r="4.700" fill="var(--coral)"/>'
 };
 const tabs = r => `<nav class="tabs" aria-label="منوی اصلی">${TABS.map(([h, ic, t]) => `<a href="#${h}" ${TAB_OF[r] === h ? 'aria-current="page"' : ''}><span>${i(ic)}<svg class="col" viewBox="0 0 24 24" aria-hidden="true">${COL[ic]}</svg></span>${t}</a>`).join('')}</nav>`;
 const sign = `<div class="sign"><p>نسخه ${fa(VERSION.name)} (${fa(VERSION.build)})</p><p dir="ltr"><b>Designed by Mahi ♡</b></p></div>`;
@@ -137,7 +137,7 @@ function cancel() {
   const g = st.gift, it = item(g.it), f = (id, l, v = '', x = '') => `<label for="${id}">${l}<input id="${id}" type="text" value="${esc(v)}" ${x}></label>`;
   return `${top_({ title: 'نخواستن هدیه', up: 'invite', focus: 1 })}<div class="narrow"><div><h1 class="big">پولش می‌ره تو حسابت</h1><p class="lead">${toman(worth(g))}، بدون تاریخ انقضا. برای ساختن حساب این‌ها رو لازم داریم.</p></div><form class="f" id="cf" novalidate><fieldset><div class="pair">${f('cn', 'اسم', g.fn)}${f('cl', 'فامیل', g.ln)}</div>${f('cp', 'شماره موبایل', g.ph, 'inputmode="tel"')}${f('cc', 'کد ملی', '', 'inputmode="numeric" autocomplete="off" placeholder="تو دمو لازم نیست پر کنی"')}</fieldset><button class="btn wide" type="submit">ساختن حساب و گرفتن اعتبار</button><a class="btn line wide" href="#invite">برگشت به هدیه</a></form></div>`;
 }
-const account = () => `${top_({ title: 'حساب من' })}<div class="narrow"><h1 class="big dup">حساب من</h1><div class="wallet"><p>اعتبارت</p><p class="big">${toman(st.credit)}</p><p>${st.credit ? 'هر وقت خواستی باهاش یه تجربه بگیر. تاریخ انقضا نداره.' : 'اگه هدیه‌ای رو نخوای، پولش میاد اینجا.'}</p></div><div class="acts"><a href="#explore">${i('grid')}<span><b>دیدن تجربه‌ها</b><small>یکی رو برای خودت یا یه نفر دیگه انتخاب کن</small></span></a><a href="#gifts">${i('gift')}<span><b>هدیه‌هام</b><small>هدیه‌هایی که گرفتی و فرستادی</small></span></a><a href="#business">${i('users')}<span><b>همکاری با ما</b><small>می‌خوای تو تجربه‌ها سهیم باشی؟</small></span></a></div></div>${foot}`;
+const account = () => `${top_({ title: 'حساب من' })}<div class="narrow"><h1 class="big dup">حساب من</h1><div class="wallet"><p>اعتبارت</p><p class="big">${toman(st.credit)}</p><p>${st.credit ? 'هر وقت خواستی باهاش یه تجربه بگیر. تاریخ انقضا نداره.' : 'اگه هدیه‌ای رو نخوای، پولش میاد اینجا.'}</p></div><div class="acts"><a href="#explore">${i('grid')}<span><b>دیدن تجربه‌ها</b><small>یکی رو برای خودت یا یه نفر دیگه انتخاب کن</small></span></a><a href="#gifts">${i('gift')}<span><b>هدیه‌هام</b><small>هدیه‌هایی که گرفتی و فرستادی</small></span></a><a href="#business">${i('users')}<span><b>همکاری با ما</b><small>می‌خوای تو تجربه‌ها سهیم باشی؟</small></span></a><a href="#settings">${i('set')}<span><b>تنظیمات</b><small>رنگ سایت رو عوض کن</small></span></a></div></div>${foot}`;
 const done = () => { const d = st.done || { t: 'روزت رزرو شد', x: 'یه یادآوری هم برات میاد.' }; return `${top_()}<div class="narrow" style="text-align:center;justify-items:center"><div style="width:200px;height:200px">${icon(item(st.gift.it).c)}</div><h1 class="big">${d.t}</h1><p>${d.x}</p><a class="btn" href="${d.h || '#home'}">${d.b || 'برگشت به خانه'}</a></div>${foot}`; };
 
 const norm = s => s.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, '');
@@ -149,13 +149,35 @@ const explore = () => `${top_({ title: 'تجربه‌ها' })}<div class="w" sty
 const grow = (it, a, b, h) => `<a class="gr" href="#${h}"><span class="pic">${scene(it.c, 4)}</span><span><b>${it.n}</b><small>${a}</small><em>${b}</em></span>${i('back')}</a>`;
 const gifts = () => { const g = st.gift; return `${top_({ title: 'هدیه‌هام' })}<div class="narrow"><h1 class="big dup">هدیه‌هام</h1><section><h2>گرفتی</h2>${grow(item(g.it), `از طرف ${esc(g.from)}`, st.opened ? 'بازش کردی' : 'هنوز بازش نکردی', 'invite')}</section><section><h2>فرستادی</h2>${st.sent.map(s => grow(item(s.it), `برای ${esc(s.to)}`, s.s, 'item-' + s.it)).join('')}</section><a class="btn wide" href="#explore">یه هدیه‌ی دیگه بفرست</a></div>${foot}`; };
 
+const pals = (act, set, on) => `<div class="pals">${Object.entries(set).map(([k, v]) => `<button type="button" data-a="${act}" data-v="${k}" aria-pressed="${on === k}"><span>${v.s.split(' ').map(c => `<i style="background:#${c}"></i>`).join('')}</span>${v.n}</button>`).join('')}</div>`;
+
+// Colour of the whole site, chosen at #settings and remembered on this device. '' = the palette in tokens.css.
+const LOOK = 'mehmoon-look', META = $('meta[name=theme-color]'), OWN = { n: 'اصلی', s: 'E8A17D F2C5A5 E8D9B9 A9BBA4 779C9B 465F66' };
+const mix = (a, b, t) => '#' + [1, 3, 5].map(n => Math.round(parseInt(a.slice(n, n + 2), 16) * (1 - t) + parseInt(b.slice(n, n + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const tones = p => {
+  const [coral, peach, sand, sage, teal] = p.w.split(' ').map(x => '#' + x), slate = p.k, light = (c, t) => mix('#ffffff', c, t);
+  return { coral, peach, sand, sage, teal, slate, action: p.c, 'on-action': p.o, ink: p.d, soft: mix(p.d, '#ffffff', .22), page: light(p.t, .12), mist: light(p.t, .5), tile: p.t, line: light(p.e, .45), focus: slate, link: p.k, ribbon: light(p.t, .5), bow: mix(coral, p.d, .25) };
+};
+const TONES = Object.keys(tones(PAL.anar));
+let look = '';
+function setLook(k) {
+  look = PAL[k] ? k : '';
+  const root = document.documentElement.style, t = look && tones(PAL[look]);
+  TONES.forEach(n => t ? root.setProperty('--' + n, t[n]) : root.removeProperty('--' + n));
+  META.content = t ? t.peach : '#F2C5A5';
+}
+try { setLook(localStorage[LOOK]); } catch {}
+const settings = () => `${top_({ title: 'تنظیمات', up: 'account' })}<div class="w look" style="padding-block:var(--s5) var(--s12)"><div><h1 class="big">رنگ سایت</h1><p class="lead">روی هر پالت بزن، کل سایت همون رنگی می‌شه.</p></div>
+  <div class="cats">${['restaurant', 'hotel', 'beauty', 'thrill'].map(k => `<a href="#list-${k}"><span style="background:${CAT[k].bg}">${icon(k)}</span>${CAT[k].t}</a>`).join('')}</div>
+  ${pals('look', { '': OWN, ...PAL }, look)}<a class="btn wide" href="#home">دیدن صفحه‌ی اول</a><p class="note">صفحه‌ی رستوران‌ها و بقیه‌ی همکارها رنگ خودشون رو دارن.</p></div>${foot}`;
+
 // iPhone 17 Pro around the preview: buttons, status bar, Dynamic Island, home bar. The page inside scrolls.
 const phone = page => `<div class="iph">${'<i></i>'.repeat(5)}<div class="scr"><div class="sbar" aria-hidden="true">9:41<span class="isl"></span><svg viewBox="0 0 78 14"><rect y="8.5" width="3.2" height="4.5" rx="1"/><rect x="5" y="6" width="3.2" height="7" rx="1"/><rect x="10" y="3.500" width="3.200" height="9.500" rx="1"/><rect x="15" y="1" width="3.2" height="12" rx="1"/><path d="M34 3.6c2.400 0 4.600.9 6.300 2.500l1.300-1.400A11 11 0 0 0 34 1.700a11 11 0 0 0-7.600 3l1.300 1.400A9 9 0 0 1 34 3.600zm0 4.200c1.300 0 2.500.5 3.400 1.300l1.300-1.400a7 7 0 0 0-9.400 0l1.300 1.400c.9-.8 2.100-1.300 3.400-1.300zm0 2.300c-.7 0-1.400.3-1.900.8l1.900 2 1.900-2c-.5-.5-1.200-.8-1.900-.8z"/><rect x="49.500" y="1" width="24" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="51.500" y="3" width="20" height="8" rx="2.200"/><path d="M75 5v4c.8-.3 1.400-1.100 1.400-2S75.800 5.300 75 5z" opacity=".5"/></svg></div><div id="preview"><div inert>${page}</div></div><span class="hm" aria-hidden="true"></span></div></div>`;
 function business() {
   const b = st.biz;
   return `${top_({ title: 'همکاری با ما', up: 'account' })}<div class="w two"><div class="f"><div><h1 class="big">صفحه‌ی خودت رو بساز</h1><p class="lead">هر چی انتخاب کنی، همون لحظه تو پیش‌نمایش می‌بینی.</p></div>
   <fieldset><legend>کارت چیه؟</legend><label for="bn">اسم<input type="text" id="bn" value="${esc(b.name)}"></label><label for="bc">نوع کار<select id="bc">${Object.entries(CAT).map(([k, c]) => `<option value="${k}" ${k === b.c ? 'selected' : ''}>${c.t}</option>`).join('')}</select></label></fieldset>
-  <fieldset><legend>پالت صفحه‌ی تو</legend><div class="pals">${Object.entries(PAL).map(([k, v]) => `<button type="button" data-a="pal" data-v="${k}" aria-pressed="${b.pal === k}"><span>${v.s.split(' ').map(c => `<i style="background:#${c}"></i>`).join('')}</span>${v.n}</button>`).join('')}</div></fieldset>
+  <fieldset><legend>پالت صفحه‌ی تو</legend>${pals('pal', PAL, b.pal)}</fieldset>
   <fieldset><legend>عکس، ویدئو و توضیحات</legend><p class="upload">اینجا عکس و ویدئوی کوتاهت رو می‌ذاری، ${first(b.c).open ? 'بعد منو با قیمت‌ها و آدرس' : 'بعد برنامه، قیمت، تاریخ و آدرس'}.</p></fieldset><button class="btn wide" type="button" data-a="join">فرستادن درخواست همکاری</button></div>
   <aside><div><h2 class="pvt">پیش‌نمایش</h2>${phone(experience(first(b.c), b))}</div></aside></div>${foot}`;
 }
@@ -165,7 +187,7 @@ const TIP = 'mehmoon-tip', tipClosed = () => { try { return localStorage[TIP]; }
 const chromeLink = `intent://${location.host}${location.pathname}#Intent;scheme=${location.protocol.slice(0, -1)};package=com.android.chrome;end`;
 const tip = () => /SamsungBrowser/.test(navigator.userAgent) && !tipClosed() ? `<div class="tip" id="tip"><p>رنگ‌ها تیره‌ان؟ مرورگرت عوضشون کرده.</p><a href="${chromeLink}">باز کردن تو کروم</a><button class="ib" type="button" data-a="tip" aria-label="بستن">${i('x')}</button></div>` : '';
 
-const ROUTE = { home, explore, gifts, list, item: id => experience(item(id)), gift, pay, sms, invite, book, swap, cancel, account, done, business, design };
+const ROUTE = { home, explore, gifts, list, item: id => experience(item(id)), gift, pay, sms, invite, book, swap, cancel, account, done, business, design, settings };
 const parse = () => { const [a, b] = location.hash.slice(1).split('-'); return ROUTE[a] ? [a, b] : ['home']; };
 let cur = '', pos = {};
 function draw(keep) {
@@ -205,6 +227,7 @@ const ACT = {
     st.done = { t: 'هدیه‌ت عوض شد', x: `هدیه‌ی جدیدت: ${b.open ? `${toman(has)} مهمون ${b.n}` : `${b.n}، ${b.b}`}.${d < 0 ? ` ${toman(-d)} هم رفت تو حسابت.` : ''}`, h: '#book', b: b.dt ? 'قبول هدیه' : 'انتخاب روز' }; go('done');
   },
   pal: v => soft(() => { st.biz.pal = v; draw(1); }),
+  look: v => soft(() => { setLook(v); try { localStorage[LOOK] = v; } catch {} draw(1); }),
   fx: k => move($('#fxbox svg'), FX[k], 360, { easing: k === 'pop' ? SPRING : EASE }),
   join: () => { st.done = { t: 'درخواستت رسید', x: 'بعد از تأیید، صفحه‌ت تو سایت دیده می‌شه.' }; go('done'); }
 };

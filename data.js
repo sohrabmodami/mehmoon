@@ -1,34 +1,35 @@
 // Sample content. Business names, prices, addresses and reviews are all made up for the demo.
 const fa = v => String(v).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 // Shown at the end of every page. Raise both on each update of the site.
-const VERSION = { name: '0.2.0', build: 11 };
+const VERSION = { name: '0.2.0', build: 12 };
 // Palettes for partner pages, from the pictures Mahi and the user chose. s = the colours exactly as given.
+// w = the same palette for the whole site (#settings), in the order of tokens.css: coral, peach, sand, sage, teal.
 // c button, o text on it, k small coloured text, t panel, b soft panel, e near wave, f far wave, d dark text (text colours are darkened to stay readable).
 const PAL = {
-  sahel: { n: 'ساحل', s: '99CDD8 DAEBE3 FDE8D3 F3C3B2 CFD6C4 657166', c: '#657166', o: '#FFFFFF', k: '#4C6D4F', t: '#FDE8D3', b: '#DAEBE3', e: '#F3C3B2', f: '#99CDD8', d: '#243425' },
-  anar: { n: 'انار', s: '442536 8A4560 CB7186 E9A5A0 F4D0B9 FFF2E5', c: '#8A4560', o: '#FFFFFF', k: '#8A4560', t: '#FFF2E5', b: '#FAEAE0', e: '#E9A5A0', f: '#CB7186', d: '#442536' },
-  darya: { n: 'دریا', s: '001B48 02457A 018ABE 97CADB D6E8EE', c: '#02457A', o: '#FFFFFF', k: '#02457A', t: '#D6E8EE', b: '#E8F2F6', e: '#97CADB', f: '#018ABE', d: '#001B48' },
-  jangal: { n: 'جنگل', s: '28332B 53634C 879477 B8B99A E1D8BC F7F1E5', c: '#53634C', o: '#FFFFFF', k: '#4E6244', t: '#E1D8BC', b: '#F7F1E5', e: '#B8B99A', f: '#879477', d: '#28332B' },
-  narengi: { n: 'نارنگی', s: 'E25B45 FF8357 F9C270 8BD5C9 ADC865', c: '#FF8357', o: '#4A2313', k: '#A8431F', t: '#FDE7C6', b: '#D3EFEA', e: '#F9C270', f: '#E25B45', d: '#4A2313' },
-  hobab: { n: 'حباب', s: 'FADCFE C7F3F6 FEFDF9 A4C6E9 838BCC B8AEE3', c: '#656FC0', o: '#FFFFFF', k: '#525DB8', t: '#FADCFE', b: '#DDF8FA', e: '#B8AEE3', f: '#A4C6E9', d: '#262B5B' },
-  sofal: { n: 'سفال', s: '976C67 B18378 CCA092 E0BFA8 E9D7BB C6C9AA', c: '#976C67', o: '#FFFFFF', k: '#815C58', t: '#F1E5D3', b: '#E5E7D9', e: '#E0BFA8', f: '#B18378', d: '#3D2C2A' },
-  banafsheh: { n: 'بنفشه', s: '92718E AC8BA5 C7A9B9 DDC4C7 E8D9CA F6E6D6', c: '#94678F', o: '#FFFFFF', k: '#80597B', t: '#F6E6D6', b: '#F0E4E6', e: '#C7A9B9', f: '#AC8BA5', d: '#3C2A3A' },
-  meh: { n: 'مه', s: '668C9D 80A5B0 A5C1C4 C5D5D0 E0DDD0 F0E9D9', c: '#587B8A', o: '#FFFFFF', k: '#4C6A77', t: '#F0E9D9', b: '#DFE8E5', e: '#A5C1C4', f: '#80A5B0', d: '#243238' },
-  pesteh: { n: 'پسته', s: 'A4AD68 C0C47F D9D49A E9DDB2 EFE7C8 FFF8DD', c: '#A4AD68', o: '#2F321B', k: '#676D3B', t: '#FFF8DD', b: '#F0EED7', e: '#D9D49A', f: '#C0C47F', d: '#2F321B' },
-  tavoos: { n: 'طاووس', s: 'CCABD8 8474A1 6EC6CA 08979D 055B5C', c: '#055B5C', o: '#FFFFFF', k: '#055B5C', t: '#ECDFF0', b: '#DBF1F2', e: '#CCABD8', f: '#6EC6CA', d: '#033535' },
-  bahar: { n: 'بهار', s: '54C0CC 1F4F59 7EA00E DCD964 213502', c: '#1F4F59', o: '#FFFFFF', k: '#1F4F59', t: '#F2F1C4', b: '#D9F1F4', e: '#DCD964', f: '#7EA00E', d: '#213502' },
-  bastani: { n: 'بستنی', s: '86E3CE D0E6A5 FFDD94 FA897B CCABD8', c: '#FA897B', o: '#4B2A45', k: '#A3412F', t: '#FFEECA', b: '#D1F4EC', e: '#CCABD8', f: '#86E3CE', d: '#4B2A45' },
-  holu: { n: 'هلو', s: 'F5CEC7 E79796 FFC98B FFB284 C6C09C', c: '#E79796', o: '#4D2226', k: '#9C4648', t: '#F9E2DD', b: '#FFEEDA', e: '#FFB284', f: '#E79796', d: '#4D2226' }
+  sahel: { n: 'ساحل', s: '99CDD8 DAEBE3 FDE8D3 F3C3B2 CFD6C4 657166', w: 'F3C3B2 FDE8D3 DAEBE3 CFD6C4 99CDD8', c: '#657166', o: '#FFFFFF', k: '#4C6D4F', t: '#FDE8D3', b: '#DAEBE3', e: '#F3C3B2', f: '#99CDD8', d: '#243425' },
+  anar: { n: 'انار', s: '442536 8A4560 CB7186 E9A5A0 F4D0B9 FFF2E5', w: 'E9A5A0 F4D0B9 FAEAE0 EEBBAD CB7186', c: '#8A4560', o: '#FFFFFF', k: '#8A4560', t: '#FFF2E5', b: '#FAEAE0', e: '#E9A5A0', f: '#CB7186', d: '#442536' },
+  darya: { n: 'دریا', s: '001B48 02457A 018ABE 97CADB D6E8EE', w: '97CADB D6E8EE E8F2F6 B7D9E5 5AB0D4', c: '#02457A', o: '#FFFFFF', k: '#02457A', t: '#D6E8EE', b: '#E8F2F6', e: '#97CADB', f: '#018ABE', d: '#001B48' },
+  jangal: { n: 'جنگل', s: '28332B 53634C 879477 B8B99A E1D8BC F7F1E5', w: 'B8B99A E1D8BC F1E9D6 C9CBB2 879477', c: '#53634C', o: '#FFFFFF', k: '#4E6244', t: '#E1D8BC', b: '#F7F1E5', e: '#B8B99A', f: '#879477', d: '#28332B' },
+  narengi: { n: 'نارنگی', s: 'E25B45 FF8357 F9C270 8BD5C9 ADC865', w: 'FF8357 F9C270 FDE7C6 ADC865 8BD5C9', c: '#FF8357', o: '#4A2313', k: '#A8431F', t: '#FDE7C6', b: '#D3EFEA', e: '#F9C270', f: '#E25B45', d: '#4A2313' },
+  hobab: { n: 'حباب', s: 'FADCFE C7F3F6 FEFDF9 A4C6E9 838BCC B8AEE3', w: 'B8AEE3 FADCFE C7F3F6 A4C6E9 838BCC', c: '#656FC0', o: '#FFFFFF', k: '#525DB8', t: '#FADCFE', b: '#DDF8FA', e: '#B8AEE3', f: '#A4C6E9', d: '#262B5B' },
+  sofal: { n: 'سفال', s: '976C67 B18378 CCA092 E0BFA8 E9D7BB C6C9AA', w: 'CCA092 E0BFA8 E9D7BB C6C9AA B18378', c: '#976C67', o: '#FFFFFF', k: '#815C58', t: '#F1E5D3', b: '#E5E7D9', e: '#E0BFA8', f: '#B18378', d: '#3D2C2A' },
+  banafsheh: { n: 'بنفشه', s: '92718E AC8BA5 C7A9B9 DDC4C7 E8D9CA F6E6D6', w: 'C7A9B9 DDC4C7 E8D9CA F6E6D6 AC8BA5', c: '#94678F', o: '#FFFFFF', k: '#80597B', t: '#F6E6D6', b: '#F0E4E6', e: '#C7A9B9', f: '#AC8BA5', d: '#3C2A3A' },
+  meh: { n: 'مه', s: '668C9D 80A5B0 A5C1C4 C5D5D0 E0DDD0 F0E9D9', w: 'A5C1C4 E0DDD0 F0E9D9 C5D5D0 80A5B0', c: '#587B8A', o: '#FFFFFF', k: '#4C6A77', t: '#F0E9D9', b: '#DFE8E5', e: '#A5C1C4', f: '#80A5B0', d: '#243238' },
+  pesteh: { n: 'پسته', s: 'A4AD68 C0C47F D9D49A E9DDB2 EFE7C8 FFF8DD', w: 'C0C47F E9DDB2 EFE7C8 D9D49A A4AD68', c: '#A4AD68', o: '#2F321B', k: '#676D3B', t: '#FFF8DD', b: '#F0EED7', e: '#D9D49A', f: '#C0C47F', d: '#2F321B' },
+  tavoos: { n: 'طاووس', s: 'CCABD8 8474A1 6EC6CA 08979D 055B5C', w: 'CCABD8 ECDFF0 DBF1F2 6EC6CA 9D8FB8', c: '#055B5C', o: '#FFFFFF', k: '#055B5C', t: '#ECDFF0', b: '#DBF1F2', e: '#CCABD8', f: '#6EC6CA', d: '#033535' },
+  bahar: { n: 'بهار', s: '54C0CC 1F4F59 7EA00E DCD964 213502', w: 'DCD964 F2F1C4 D9F1F4 54C0CC 7EA00E', c: '#1F4F59', o: '#FFFFFF', k: '#1F4F59', t: '#F2F1C4', b: '#D9F1F4', e: '#DCD964', f: '#7EA00E', d: '#213502' },
+  bastani: { n: 'بستنی', s: '86E3CE D0E6A5 FFDD94 FA897B CCABD8', w: 'FA897B FFDD94 D0E6A5 86E3CE CCABD8', c: '#FA897B', o: '#4B2A45', k: '#A3412F', t: '#FFEECA', b: '#D1F4EC', e: '#CCABD8', f: '#86E3CE', d: '#4B2A45' },
+  holu: { n: 'هلو', s: 'F5CEC7 E79796 FFC98B FFB284 C6C09C', w: 'E79796 F5CEC7 FFC98B C6C09C FFB284', c: '#E79796', o: '#4D2226', k: '#9C4648', t: '#F9E2DD', b: '#FFEEDA', e: '#FFB284', f: '#E79796', d: '#4D2226' }
 };
 const CAT = {
-  restaurant: { t: 'رستوران', bg: '#F2C5A5', pal: 'anar', rows: 'منو', cancel: '۲۴ ساعت قبل' },
-  hotel: { t: 'هتل', bg: '#E8A17D', pal: 'darya', rows: 'این سفر چی داره', cancel: '۴۸ ساعت قبل' },
-  tour: { t: 'تور مسافرتی', bg: '#E8D9B9', pal: 'jangal', rows: 'برنامه‌ی سفر', cancel: '۱ هفته قبل' },
-  beauty: { t: 'آرایش و زیبایی', bg: '#A9BBA4', pal: 'holu', rows: 'شامل چیه', cancel: '۲۴ ساعت قبل' },
-  workshop: { t: 'ورکشاپ هنری', bg: '#E8D9B9', pal: 'sofal', rows: 'توی کارگاه چی می‌گذره', cancel: '۱ هفته قبل' },
-  photo: { t: 'عکاسی', bg: '#F2C5A5', pal: 'hobab', rows: 'شامل چیه', cancel: '۴۸ ساعت قبل' },
-  car: { t: 'کارواش و دیتیلینگ', bg: '#A9BBA4', pal: 'meh', rows: 'چی کار می‌کنن', cancel: '۱۲ ساعت قبل' },
-  thrill: { t: 'تجربه هیجان‌انگیز', bg: '#779C9B', pal: 'narengi', rows: 'اون روز چی می‌شه', cancel: '۷۲ ساعت قبل' }
+  restaurant: { t: 'رستوران', bg: 'var(--peach)', pal: 'anar', rows: 'منو', cancel: '۲۴ ساعت قبل' },
+  hotel: { t: 'هتل', bg: 'var(--coral)', pal: 'darya', rows: 'این سفر چی داره', cancel: '۴۸ ساعت قبل' },
+  tour: { t: 'تور مسافرتی', bg: 'var(--sand)', pal: 'jangal', rows: 'برنامه‌ی سفر', cancel: '۱ هفته قبل' },
+  beauty: { t: 'آرایش و زیبایی', bg: 'var(--sage)', pal: 'holu', rows: 'شامل چیه', cancel: '۲۴ ساعت قبل' },
+  workshop: { t: 'ورکشاپ هنری', bg: 'var(--sand)', pal: 'sofal', rows: 'توی کارگاه چی می‌گذره', cancel: '۱ هفته قبل' },
+  photo: { t: 'عکاسی', bg: 'var(--peach)', pal: 'hobab', rows: 'شامل چیه', cancel: '۴۸ ساعت قبل' },
+  car: { t: 'کارواش و دیتیلینگ', bg: 'var(--sage)', pal: 'meh', rows: 'چی کار می‌کنن', cancel: '۱۲ ساعت قبل' },
+  thrill: { t: 'تجربه هیجان‌انگیز', bg: 'var(--teal)', pal: 'narengi', rows: 'اون روز چی می‌شه', cancel: '۷۲ ساعت قبل' }
 };
 const M = 1e6;
 // id, category, name, business, price, date, length, city, description, rows
